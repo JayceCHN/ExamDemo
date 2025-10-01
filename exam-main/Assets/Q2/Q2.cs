@@ -17,18 +17,38 @@ public class Q2 : MonoBehaviour
     [SerializeField]
     private Button button = null; 
 
+    private Animator animator = null;
+    
+    private const string show = "Show";
+    private const string down = "Down";
+    private const string up = "Up";
+
+    private Animator ButtonAnimator
+    {
+        get
+        {
+            if (animator == null)
+                button.TryGetComponent<Animator>(out animator);
+            if(animator == null)
+                Debug.LogError("animator is null");
+            return animator;
+        }
+    }
     public void OnShowBtnClick()
     {
         // TODO: 请在此处开始作答
+        ButtonAnimator?.Play(show, -1,0);
     }
 
     public void OnTouchDownBtnClick()
     {
         // TODO: 请在此处开始作答
+        ButtonAnimator?.Play(down, -1,0);
     }
 
     public void OnTouchUpBtnClick()
     {
         // TODO: 请在此处开始作答
+        ButtonAnimator?.Play(up, -1,0);
     }
 }
